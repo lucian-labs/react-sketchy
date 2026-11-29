@@ -2,11 +2,12 @@
   "name": "@dank-inc/react-sketchy",
   "version": "0.6.0",
   "author": "Elijah Lucian",
-  "description": "React Wrapper component for sketchy!",
+  "description": "React bindings for sketchy. Mount a sketch as a component and let the effect own the canvas lifecycle, or hand SketchBrowser a set and page through them.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dank-inc/react-sketchy"
+    "url": "git+https://github.com/lucian-labs/react-sketchy.git"
   },
+  "homepage": "https://react-sketchy.lucianlabs.ca",
   "files": [
     "lib",
     "esm"
@@ -21,7 +22,10 @@
     "react",
     "creative",
     "genart",
-    "sketchy"
+    "sketchy",
+    "canvas",
+    "sketch",
+    "component"
   ],
   "dependencies": {
     "@dank-inc/sketchy": "^2.0.0"

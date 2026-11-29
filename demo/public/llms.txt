@@ -1,0 +1,52 @@
+# @dank-inc/react-sketchy
+
+> React bindings for sketchy. Mount a sketch as a component and let the effect own the canvas lifecycle, or hand SketchBrowser a set and page through them.
+
+Interactive demo of @dank-inc/react-sketchy, by Elijah Lucian (Lucian Labs). Written in TypeScript, licence MIT.
+
+## Install
+
+```sh
+npm i @dank-inc/react-sketchy
+```
+
+## Example
+
+```tsx
+import { ReactSketchy, createSketch, Sketch } from "@dank-inc/react-sketchy";
+
+// module scope, so the identity is stable — see below
+const dankSketch = createSketch(({ context, width, height }) => {
+  context.clearRect(0, 0, width, height);
+
+  return ({ context, width, height, t, setFillStyle }) => {
+    context.clearRect(0, 0, width, height);
+
+    const qw = width / 4;
+    const qh = height / 4;
+    setFillStyle(hsl(t(), 0.5, 0.5));
+
+    context.save();
+    context.translate(width / 2, height / 2);
+    context.rotate(t(1));
+
+    context.fillRect(-qw, -qh, width / 2, height / 2);
+    context.restore();
+  };
+});
+
+const App = () => (
+  <>
+    <h1>A dank sketch!</h1>
+    <ReactSketchy animate dimensions={[600, 600]} sketch={dankSketch} />
+  </>
+);
+```
+
+## Links
+
+- [Live demo](https://react-sketchy.lucianlabs.ca/): the interactive page this file sits beside
+- [README](https://github.com/lucian-labs/react-sketchy/blob/main/README.md): full usage and API notes
+- [Source on GitHub](https://github.com/lucian-labs/react-sketchy)
+- [@dank-inc/react-sketchy on npm](https://www.npmjs.com/package/@dank-inc/react-sketchy)
+- [All Lucian Labs packages](https://lucianlabs.ca/packages/)

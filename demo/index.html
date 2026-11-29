@@ -11,6 +11,49 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="https://ds.lucianlabs.ca/waveloop.css" />
     <script type="module" src="https://ds.lucianlabs.ca/waveloop.js"></script>
+    <link rel="canonical" href="https://react-sketchy.lucianlabs.ca/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucian Labs" />
+    <meta property="og:title" content="react-sketchy — @dank-inc/react-sketchy" />
+    <meta property="og:description" content="Interactive demo of @dank-inc/react-sketchy — React bindings for sketchy: mount a sketch as a component, browse a set of them." />
+    <meta property="og:url" content="https://react-sketchy.lucianlabs.ca/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="react-sketchy — @dank-inc/react-sketchy" />
+    <meta name="twitter:description" content="Interactive demo of @dank-inc/react-sketchy — React bindings for sketchy: mount a sketch as a component, browse a set of them." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "@dank-inc/react-sketchy",
+  "description": "React bindings for sketchy. Mount a sketch as a component and let the effect own the canvas lifecycle, or hand SketchBrowser a set and page through them.",
+  "url": "https://react-sketchy.lucianlabs.ca/",
+  "codeRepository": "https://github.com/lucian-labs/react-sketchy",
+  "programmingLanguage": "TypeScript",
+  "keywords": [
+    "typescript",
+    "react",
+    "creative",
+    "genart",
+    "sketchy",
+    "canvas",
+    "sketch",
+    "component"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Elijah Lucian",
+    "url": "https://elijahlucian.ca"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/@dank-inc/react-sketchy",
+    "https://github.com/lucian-labs/react-sketchy"
+  ],
+  "license": "https://spdx.org/licenses/MIT.html"
+}
+    </script>
+    <!-- The static block below is for readers without JavaScript; the wl-demo shell replaces it. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js .wl-static { display: none; }</style>
   </head>
   <body>
     <wl-demo
@@ -22,6 +65,44 @@
     >
       <div id="root"></div>
     </wl-demo>
+    <main class="wl-static">
+      <h1>react sketchy</h1>
+      <p>React bindings for sketchy. Mount a sketch as a component and let the effect own the canvas lifecycle, or hand SketchBrowser a set and page through them.</p>
+      <pre><code>npm i @dank-inc/react-sketchy</code></pre>
+      <pre><code>import { ReactSketchy, createSketch, Sketch } from "@dank-inc/react-sketchy";
+
+// module scope, so the identity is stable — see below
+const dankSketch = createSketch(({ context, width, height }) =&gt; {
+  context.clearRect(0, 0, width, height);
+
+  return ({ context, width, height, t, setFillStyle }) =&gt; {
+    context.clearRect(0, 0, width, height);
+
+    const qw = width / 4;
+    const qh = height / 4;
+    setFillStyle(hsl(t(), 0.5, 0.5));
+
+    context.save();
+    context.translate(width / 2, height / 2);
+    context.rotate(t(1));
+
+    context.fillRect(-qw, -qh, width / 2, height / 2);
+    context.restore();
+  };
+});
+
+const App = () =&gt; (
+  &lt;&gt;
+    &lt;h1&gt;A dank sketch!&lt;/h1&gt;
+    &lt;ReactSketchy animate dimensions={[600, 600]} sketch={dankSketch} /&gt;
+  &lt;/&gt;
+);</code></pre>
+      <p>
+        <a href="https://www.npmjs.com/package/@dank-inc/react-sketchy">@dank-inc/react-sketchy on npm</a> ·
+        <a href="https://github.com/lucian-labs/react-sketchy">source on GitHub</a> ·
+        <a href="https://lucianlabs.ca/packages/">all packages</a>
+      </p>
+    </main>
     <script type="module" src="./main.tsx"></script>
   </body>
 </html>
